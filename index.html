@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistemas Basalo — Páginas Web y Catálogos con Carrito a WhatsApp en Caracas</title>
+  <meta name="description" content="Creamos páginas web y tiendas virtuales con carrito de pedidos directo a WhatsApp en días. Tasa BCV configurable, pagos locales y atención en Caracas, Venezuela." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #ecfdf5;
+      --accent-border: #a7f3d0;
+      --badge-blue: #eff6ff;
+      --badge-blue-text: #1d4ed8;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --max-w: 1140px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Botones */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-wa {
+      background-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+    }
+    .btn-wa:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--text);
+      background-color: var(--surface-alt);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.875rem;
+    }
+
+    .btn-block { width: 100%; }
+
+    /* Header Sticky */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      width: auto;
+    }
+    .brand-logo-wrap img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .header-cta {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px 20px;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--surface-alt);
+    }
+
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+      .header-cta { display: inline-flex; }
+      .menu-toggle { display: none; }
+      .mobile-menu { display: none !important; }
+    }
+
+    /* Secciones */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-hover);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: clamp(1.65rem, 3.5vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 72px;
+      background: radial-gradient(circle at 50% 0%, #e2e8f0 0%, transparent 58%), var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+      }
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .hero-point svg {
+      flex-shrink: 0;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .hero-point strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    /* Hero Card Resumen */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero-rate-box {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .hero-rate-box strong {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .hero-preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+    .hero-preview-row:last-of-type { border-bottom: none; }
+
+    .hero-wa-preview {
+      margin-top: 16px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #14532d;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    /* Planes y Precios */
+    .pricing-section {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 900px) {
+      .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .plan-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 12px 32px -8px rgba(5, 150, 105, 0.2);
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 32%);
+    }
+
+    .plan-badge {
+      position: absolute;
+      top: -13px;
+      left: 24px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .plan-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .plan-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .plan-price {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    .plan-bs {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-top: 4px;
+      margin-bottom: 12px;
+    }
+
+    .plan-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--badge-blue-text);
+      background: var(--badge-blue);
+      padding: 5px 10px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      width: fit-content;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+      flex-grow: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .plan-features svg {
+      flex-shrink: 0;
+      color: var(--accent);
+      margin-top: 3px;
+    }
+
+    .plan-payment {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+    }
+
+    .plan-payment strong {
+      color: var(--text);
+    }
+
+    /* Extras compactos */
+    .extras-box {
+      margin-top: 32px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .extras-box {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: center;
+      }
+    }
+
+    .extra-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .extra-item strong {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .extra-item span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Demo Interactiva */
+    .demo-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .demo-tab {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .demo-tab:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .demo-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .demo-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 880px) {
+      .demo-shell {
+        grid-template-columns: 1.45fr 1fr;
+      }
+    }
+
+    .demo-catalog {
+      padding: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 880px) {
+      .demo-catalog {
+        border-bottom: none;
+        border-right: 1px solid var(--border);
+      }
+    }
+
+    .demo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--surface-alt);
+    }
+
+    .demo-products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 14px;
+    }
+
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .product-svg {
+      width: 100%;
+      height: 104px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .product-price {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .product-price-bs {
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    .demo-cart {
+      padding: 24px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-items {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+      min-height: 140px;
+    }
+
+    .cart-empty {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      text-align: center;
+      padding: 28px 12px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    .cart-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cart-summary {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.92rem;
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.08rem;
+    }
+
+    /* Proceso 4 pasos */
+    .process-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .steps-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Pagos y cobertura */
+    .payments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .pay-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pay-card span {
+      display: block;
+      font-weight: 500;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-top: 3px;
+    }
+
+    .coverage-banner {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .coverage-banner p {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      margin-top: 2px;
+    }
+
+    /* Cotizador */
+    .quote-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quote-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 680px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .field input,
+    .field select {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent);
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 20px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+      color: var(--text-light);
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 48px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+      }
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand img {
+      height: 36px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    .footer-muted {
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    .footer-links a {
+      color: #cbd5e1;
+      transition: color 0.15s ease;
+    }
+    .footer-links a:hover { color: #ffffff; }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header fijo -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Inicio Sistemas Basalo">
+        <span class="brand-logo-wrap">
+          <img src="LOGO BASALO.png" alt="Logo Sistemas Basalo" onerror="this.style.display='none'" />
+        </span>
+        <span id="brand-name-header">Sistemas Basalo</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#planes">Planes</a>
+        <a href="#demo">Demo</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#condiciones">Condiciones</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-cta">
+        <a id="header-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-wa btn-sm">
+          Pedir demo por WhatsApp
+        </a>
+      </div>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#planes">Planes</a>
+      <a href="#demo">Demo</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#condiciones">Condiciones</a>
+      <a href="#faq">FAQ</a>
+      <a id="mobile-wa-btn" href="#" target="_blank" rel="noopener" class="btn btn-wa btn-block">
+        Pedir demo por WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Caracas, Venezuela · E-commerce local</div>
+          <h1>Páginas web y catálogos con pedido directo a WhatsApp en días</h1>
+          <p class="lead">
+            Convierte tus visitas de Instagram y TikTok en pedidos ordenados. Tus clientes eligen productos, ven el total en USD y Bs. (tasa BCV editable) y te envían el carrito listo por WhatsApp.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#planes" class="btn btn-primary">Ver planes</a>
+            <a href="#demo" class="btn btn-outline">Probar demo interactiva</a>
+          </div>
+
+          <div class="hero-points">
+            <div class="hero-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <div>
+                <strong>Entrega rápida</strong>
+                De 3 a 14 días hábiles según plan.
+              </div>
+            </div>
+            <div class="hero-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <div>
+                <strong>Tasa configurable</strong>
+                Actualiza la tasa BCV en segundos.
+              </div>
+            </div>
+            <div class="hero-point">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <div>
+                <strong>Pagos locales</strong>
+                Pago Móvil, Zelle, USDT, Cashea y más.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Vista previa de pedido por WhatsApp">
+          <div class="hero-card-top">
+            <div>
+              <strong style="font-size: 0.98rem;">Ejemplo de pedido recibido</strong>
+              <div style="font-size: 0.8rem; color: var(--text-light);">Sin comisiones por venta</div>
+            </div>
+            <span class="status-pill"><span class="status-dot"></span> En línea</span>
+          </div>
+
+          <div class="hero-rate-box">
+            <span>Tasa BCV referencial</span>
+            <strong id="hero-bcv-rate">Bs. 954,00</strong>
+          </div>
+
+          <div class="hero-preview-row">
+            <span>1× Franela Oversize Negra</span>
+            <strong>$18,00</strong>
+          </div>
+          <div class="hero-preview-row">
+            <span>1× Gorra Classic Beige</span>
+            <strong>$12,00</strong>
+          </div>
+          <div class="hero-preview-row" style="font-weight: 800; font-size: 0.98rem;">
+            <span>Total estimado</span>
+            <span id="hero-total-calc">$30,00</span>
+          </div>
+
+          <div class="hero-wa-preview">
+            <strong>Mensaje listo en tu WhatsApp:</strong><br />
+            “Hola, quiero confirmar este pedido: 1× Franela Oversize ($18), 1× Gorra Classic ($12). Total: $30,00...”
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Planes y precios -->
+    <section id="planes" class="pricing-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Planes claros</div>
+          <h2>Inversión transparente para vender mejor</h2>
+          <p class="lead">Elige el nivel que necesita tu negocio hoy. Todos los planes están optimizados para celulares y listos para compartir en tu bio.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Plan Express -->
+          <article class="plan-card">
+            <div class="plan-name">Express</div>
+            <div class="plan-sub">Catálogo WhatsApp</div>
+            <div class="plan-price">$120 – $180</div>
+            <div class="plan-bs" data-bs-range="120-180">Ref. Bs. —</div>
+            <div class="plan-meta">3–4 días hábiles</div>
+            <ul class="plan-features">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Landing + catálogo hasta 25 productos</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Carrito de pedido directo a WhatsApp</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Tasa BCV editable</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Diseño móvil de carga rápida</span>
+              </li>
+            </ul>
+            <div class="plan-payment"><strong>Pago:</strong> 50% adelanto / 50% contra entrega</div>
+            <button type="button" class="btn btn-outline btn-block select-plan-btn" data-plan="Express — Catálogo WhatsApp ($120 – $180)">
+              Cotizar Express
+            </button>
+          </article>
+
+          <!-- Plan Pro (Destacado) -->
+          <article class="plan-card featured">
+            <span class="plan-badge">Más elegido</span>
+            <div class="plan-name">Pro</div>
+            <div class="plan-sub">Tienda + Gestión</div>
+            <div class="plan-price">$250 – $380</div>
+            <div class="plan-bs" data-bs-range="250-380">Ref. Bs. —</div>
+            <div class="plan-meta">6–8 días hábiles</div>
+            <ul class="plan-features">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Todo lo incluido en Express</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Hasta 80 productos con categorías y variantes</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Panel simple o carga asistida</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>SEO básico para buscadores</span>
+              </li>
+            </ul>
+            <div class="plan-payment"><strong>Pago:</strong> 50% adelanto / 50% contra entrega</div>
+            <button type="button" class="btn btn-wa btn-block select-plan-btn" data-plan="Pro — Tienda + Gestión ($250 – $380)">
+              Cotizar Pro
+            </button>
+          </article>
+
+          <!-- Plan Full -->
+          <article class="plan-card">
+            <div class="plan-name">Full</div>
+            <div class="plan-sub">Catálogo + Automatización</div>
+            <div class="plan-price">$450+</div>
+            <div class="plan-bs" data-bs-min="450">Ref. Bs. —</div>
+            <div class="plan-meta">10–14 días hábiles</div>
+            <ul class="plan-features">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Todo lo incluido en Pro</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Carga inicial de inventario</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Filtros avanzados de búsqueda</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Integración con hojas/alertas o flujo a medida</span>
+              </li>
+            </ul>
+            <div class="plan-payment"><strong>Pago:</strong> 50% adelanto / 30% avance / 20% final</div>
+            <button type="button" class="btn btn-outline btn-block select-plan-btn" data-plan="Full — Catálogo + Automatización ($450+)">
+              Cotizar Full
+            </button>
+          </article>
+        </div>
+
+        <div class="extras-box">
+          <div class="extra-item">
+            <strong>Soporte y mantenimiento</strong>
+            <span>$25 – $45 / mes · Actualizaciones, ajustes y soporte prioritario.</span>
+          </div>
+          <div class="extra-item">
+            <strong>Dominio y hosting aparte</strong>
+            <span>Te asesoramos para que quede 100% a tu nombre y control.</span>
+          </div>
+          <div class="extra-item">
+            <strong>Carga masiva por bloque</strong>
+            <span>¿Tienes más productos? Sumamos bloques extra bajo cotización.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo interactiva -->
+    <section id="demo">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Demo interactiva</div>
+          <h2>Prueba cómo comprarán tus clientes</h2>
+          <p class="lead">Selecciona un rubro, agrega productos al carrito y mira cómo se arma el pedido automático hacia WhatsApp.</p>
+        </div>
+
+        <div class="demo-tabs" role="tablist" aria-label="Rubros de demostración">
+          <button type="button" class="demo-tab active" data-niche="ropa" role="tab" aria-selected="true">Ropa y Calzado</button>
+          <button type="button" class="demo-tab" data-niche="repuestos" role="tab" aria-selected="false">Repuestos</button>
+          <button type="button" class="demo-tab" data-niche="postres" role="tab" aria-selected="false">Postres</button>
+        </div>
+
+        <div class="demo-shell">
+          <div class="demo-catalog">
+            <div class="demo-bar">
+              <div>
+                <strong id="demo-store-title">Urban Store CCS</strong>
+                <div style="font-size: 0.78rem; color: var(--text-light);">Catálogo demo · Caracas</div>
+              </div>
+              <span class="status-pill" id="demo-bcv-pill">BCV: Bs. 954,00</span>
+            </div>
+            <div class="demo-products" id="demo-products"></div>
+          </div>
+
+          <div class="demo-cart">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <h3>Tu carrito</h3>
+              <button type="button" id="clear-cart-btn" style="background:none;border:none;color:var(--text-light);font-size:0.82rem;cursor:pointer;text-decoration:underline;">Vaciar</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+              <div class="cart-empty">Agrega productos desde el catálogo para probar el flujo.</div>
+            </div>
+            <div class="cart-summary">
+              <div class="cart-total-row">
+                <span>Total USD</span>
+                <span id="cart-total-usd">$0,00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--text-light);">
+                <span>Aprox. en Bs.</span>
+                <span id="cart-total-bs">Bs. 0,00</span>
+              </div>
+            </div>
+            <a id="demo-wa-send" href="#" target="_blank" rel="noopener" class="btn btn-wa btn-block">
+              Enviar pedido de prueba por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso (4 pasos) -->
+    <section id="proceso" class="process-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Cómo trabajamos</div>
+          <h2>De la idea a tu tienda publicada en 4 pasos</h2>
+          <p class="lead">Un proceso simple, sin rodeos técnicos y con fechas claras desde el primer día.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">1</div>
+            <h3>Alcance y enlace demo</h3>
+            <p>Definimos qué plan se ajusta a tu catálogo y te compartimos una demo real para que valides el flujo.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">2</div>
+            <h3>50% adelanto + onboarding</h3>
+            <p>Con el adelanto reservamos tu fecha y te enviamos una checklist corta para recibir logo, fotos, precios y redes.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">3</div>
+            <h3>Montaje y ajustes</h3>
+            <p>Construimos tu página móvil, cargamos los productos y aplicamos 1–2 rondas de ajustes incluidas.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">4</div>
+            <h3>Saldo y publicación</h3>
+            <p>Al aprobar, cancelas el saldo restante, publicamos en línea y te explicamos cómo editar la tasa BCV.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Métodos de pago y cobertura -->
+    <section id="condiciones">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Condiciones y cobertura</div>
+          <h2>Métodos de pago aceptados</h2>
+          <p class="lead">Facilidades locales y digitales para que contrates sin complicaciones.</p>
+        </div>
+
+        <div class="payments-grid">
+          <div class="pay-card">Pago Móvil<span>Bolívares a tasa BCV</span></div>
+          <div class="pay-card">Transferencia<span>Bancos nacionales</span></div>
+          <div class="pay-card">Zelle<span>USD inmediato</span></div>
+          <div class="pay-card">Divisas en efectivo<span>Solo en Caracas</span></div>
+          <div class="pay-card">USDT / Binance Pay<span>Sin comisiones extra</span></div>
+          <div class="pay-card">Cashea<span>Consultar disponibilidad</span></div>
+        </div>
+
+        <div class="coverage-banner">
+          <div>
+            <strong style="font-size: 1.05rem;">Atención en Caracas y alcance nacional</strong>
+            <p>Trabajamos con comercios en Caracas y desplegamos tiendas virtuales para negocios con envíos a toda Venezuela.</p>
+          </div>
+          <a href="#cotizador" class="btn btn-wa btn-sm">Ir al cotizador</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cotizador rápido a WhatsApp -->
+    <section id="cotizador" class="quote-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Cotizador rápido</div>
+          <h2>Arma tu solicitud en 30 segundos</h2>
+          <p class="lead">Completa los datos básicos y te abrimos WhatsApp con el resumen listo para responderte con tiempo y disponibilidad.</p>
+        </div>
+
+        <form class="quote-card" id="quote-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="q-plan">Plan de interés</label>
+              <select id="q-plan" required>
+                <option value="Express — Catálogo WhatsApp ($120 – $180)">Express — Catálogo WhatsApp ($120 – $180)</option>
+                <option value="Pro — Tienda + Gestión ($250 – $380)" selected>Pro — Tienda + Gestión ($250 – $380)</option>
+                <option value="Full — Catálogo + Automatización ($450+)">Full — Catálogo + Automatización ($450+)</option>
+                <option value="Soporte y mantenimiento ($25 – $45/mes)">Soporte y mantenimiento ($25 – $45/mes)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="q-business">Nombre del negocio</label>
+              <input type="text" id="q-business" placeholder="Ej. Boutique Luna CCS" required />
+            </div>
+
+            <div class="field">
+              <label for="q-niche">Rubro</label>
+              <input type="text" id="q-niche" placeholder="Ej. Ropa, repuestos, postres, tecnología" required />
+            </div>
+
+            <div class="field">
+              <label for="q-qty">Cantidad aprox. de productos</label>
+              <input type="number" id="q-qty" min="1" placeholder="Ej. 35" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-wa btn-block">
+            Enviar cotización por WhatsApp
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Preguntas frecuentes</div>
+          <h2>Resolvemos tus dudas antes de empezar</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>¿Qué incluye el 50% de adelanto?</span>
+              <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a">
+              El adelanto reserva tu fecha en agenda, activa el checklist de onboarding e inicia el diseño, maquetación y configuración inicial de tu catálogo con carrito a WhatsApp.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>¿Qué pasa si tardo en enviar las fotos o el logo?</span>
+              <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a">
+              Los días hábiles de entrega comienzan a correr cuando recibimos tu material completo (logo, fotos, precios y datos de contacto). Si te falta algo, te orientamos para avanzar sin trabas.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>¿El dominio y el hosting están incluidos?</span>
+              <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a">
+              No, el dominio (.com o .com.ve) y el hosting van aparte para que queden 100% a tu nombre y control. Si buscas opción sin costo inicial de hosting, podemos publicar en GitHub Pages o asesorarte con tu proveedor.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>¿Cuántas rondas de cambios incluyen los planes?</span>
+              <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a">
+              Cada proyecto incluye de 1 a 2 rondas de ajustes sobre el alcance aprobado (colores, textos, orden de categorías o precios). Cambios adicionales fuera del alcance se cotizan por separado.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="LOGO BASALO.png" alt="Logo Sistemas Basalo" onerror="this.style.display='none'" />
+            <span id="footer-brand-name">Sistemas Basalo</span>
+          </div>
+          <p class="footer-muted" id="footer-desc">
+            Desarrollo de páginas web y tiendas virtuales con carrito a WhatsApp en Caracas, Venezuela.
+          </p>
+        </div>
+
+        <div>
+          <strong style="color:#ffffff;">Contacto</strong>
+          <ul class="footer-links">
+            <li><a id="footer-wa-link" href="#" target="_blank" rel="noopener">WhatsApp directo</a></li>
+            <li><a id="footer-email-link" href="#">contacto@sistemasbasalo.com</a></li>
+            <li><a id="footer-ig-link" href="#" target="_blank" rel="noopener">@sistemasbasalo</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <strong style="color:#ffffff;">Navegación</strong>
+          <ul class="footer-links">
+            <li><a href="#planes">Planes y precios</a></li>
+            <li><a href="#demo">Demo interactiva</a></li>
+            <li><a href="#proceso">Cómo trabajamos</a></li>
+            <li><a href="#cotizador">Cotizador rápido</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="footer-year">2026</span> <span id="footer-copy-brand">Sistemas Basalo</span> · <span id="footer-location">Caracas, Venezuela</span>.</span>
+        <span>Precios referenciales expresados en USD. Equivalentes en Bs. calculados según tasa BCV configurable.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================
+    // 1. CONFIGURACIÓN EDITABLE
+    // =========================================================
+    const CONFIG = {
+      marca: "Sistemas Basalo",
+      responsable: "Antonio Basalo",
+      ubicacion: "Caracas, Venezuela",
+      whatsapp: "584142301546",
+      instagram: "@sistemasbasalo",
+      tasaBcv: 954.00,
+      email: "contacto@sistemasbasalo.com",
+      condicionPago: "50% de adelanto / 50% contra entrega"
+    };
+
+    // =========================================================
+    // HELPERS
+    // =========================================================
+    function formatBs(usd) {
+      const value = usd * CONFIG.tasaBcv;
+      return "Bs. " + value.toLocaleString("es-VE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function formatUsd(usd) {
+      return "$" + usd.toLocaleString("es-VE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function waLink(message) {
+      return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
+    }
+
+    // =========================================================
+    // INICIALIZACIÓN DE DATOS CONFIG
+    // =========================================================
+    function initConfigData() {
+      document.getElementById("brand-name-header").textContent = CONFIG.marca;
+      document.getElementById("footer-brand-name").textContent = CONFIG.marca;
+      document.getElementById("footer-copy-brand").textContent = CONFIG.marca;
+      document.getElementById("footer-location").textContent = CONFIG.ubicacion;
+      document.getElementById("footer-year").textContent = new Date().getFullYear();
+
+      const igHandle = CONFIG.instagram.replace("@", "");
+      const igLink = document.getElementById("footer-ig-link");
+      igLink.textContent = CONFIG.instagram;
+      igLink.href = `https://instagram.com/${igHandle}`;
+
+      const emailLink = document.getElementById("footer-email-link");
+      emailLink.textContent = CONFIG.email;
+      emailLink.href = `mailto:${CONFIG.email}`;
+
+      const defaultWaMsg = `Hola ${CONFIG.responsable}, quiero pedir una demo y conocer disponibilidad para una página web con carrito a WhatsApp.`;
+      document.getElementById("header-wa-btn").href = waLink(defaultWaMsg);
+      document.getElementById("mobile-wa-btn").href = waLink(defaultWaMsg);
+      document.getElementById("footer-wa-link").href = waLink(defaultWaMsg);
+
+      const rateText = formatBs(1);
+      document.getElementById("hero-bcv-rate").textContent = rateText;
+      document.getElementById("demo-bcv-pill").textContent = `BCV: ${rateText}`;
+
+      document.querySelectorAll("[data-bs-range]").forEach(el => {
+        const [min, max] = el.dataset.bsRange.split("-").map(Number);
+        el.textContent = `Ref. ${formatBs(min)} – ${formatBs(max)}`;
+      });
+      document.querySelectorAll("[data-bs-min]").forEach(el => {
+        const min = Number(el.dataset.bsMin);
+        el.textContent = `Ref. desde ${formatBs(min)}`;
+      });
+    }
+
+    // =========================================================
+    // MENÚ MÓVIL
+    // =========================================================
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobileMenu.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    mobileMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // =========================================================
+    // DEMO INTERACTIVA (SVG limpios, sin imágenes externas)
+    // =========================================================
+    const DEMO_DATA = {
+      ropa: {
+        store: "Urban Store CCS",
+        items: [
+          {
+            id: "r1",
+            name: "Franela Oversize Negra",
+            price: 18,
+            svg: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M20 14L12 22L18 28L22 24V50H42V24L46 28L52 22L44 14H37C36 17 34 19 32 19C30 19 28 17 27 14H20Z" fill="#0f172a"/></svg>`
+          },
+          {
+            id: "r2",
+            name: "Gorra Classic Beige",
+            price: 12,
+            svg: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M14 38C14 25 22 18 32 18C42 18 50 25 50 38H14Z" fill="#d6d3d1"/><path d="M12 38H52C54 38 56 40 56 42H12V38Z" fill="#a8a29e"/><circle cx="32" cy="18" r="3" fill="#78716c"/></svg>`
+          },
+          {
+            id: "r3",
+            name: "Sneakers Runner Blancos",
+            price: 45,
+            svg: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M12 42H54V46H12V42Z" fill="#059669"/><path d="M14 42V28L26 32L36 22L46 32H54V42H14Z" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/></svg>`
+          }
+        ]
+      },
+      repuestos: {
+        store: "AutoPartes Chacao",
+        items: [
+          {
+            id: "p1",
+            name: "Filtro de Aceite Universal",
+            price: 9,
+            svg: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="20" y="14" width="24" height="36" rx="4" fill="#1d4ed8"/><rect x="20" y="14" width="24" height="8" fill="#93c5fd"/><rect x="26" y="42" width="12" height="4" fill="#1e3a8a"/></svg>`
+          },
+          {
+            id: "p2",
+            name: "Juego de Pastillas Freno",
+            price: 28,
+            svg: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M14 40C14 26 22 20 32 20C42 20 50 26 50 40H40C40 32 36 29 32 29C28 29 24 32 24 40H14Z" fill="#334155"/><rect x="18" y="38" width="28" height="8" rx="2" fill="#64748b"/></svg>`
+          },
+          {
+            id: "p3",
+            name: "Bujía Iridium (Unidad)",
+            price: 11,
+            svg: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="28" y="12" width="8" height="22" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><rect x="24" y="34" width="16" height="8" fill="#64748b"/><rect x="28" y="42" width="8" height="10" fill="#94a3b8"/></svg>`
+          }
+        ]
+      },
+      postres: {
+        store: "Dulce Momento CCS",
+        items: [
+          {
+            id: "d1",
+            name: "Torta Tres Leches (Porción)",
+            price: 5,
+            svg: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M14 32L48 22V44H14V32Z" fill="#fde68a" stroke="#d97706" stroke-width="2"/><path d="M14 32L48 22L52 28L18 38L14 32Z" fill="#ffffff"/><circle cx="34" cy="22" r="4" fill="#ef4444"/></svg>`
+          },
+          {
+            id: "d2",
+            name: "Caja 6 Brownies Chocolate",
+            price: 14,
+            svg: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="14" y="20" width="36" height="28" rx="4" fill="#78350f"/><line x1="26" y1="20" x2="26" y2="48" stroke="#451a03" stroke-width="2"/><line x1="38" y1="20" x2="38" y2="48" stroke="#451a03" stroke-width="2"/><line x1="14" y1="34" x2="50" y2="34" stroke="#451a03" stroke-width="2"/></svg>`
+          },
+          {
+            id: "d3",
+            name: "Cheesecake de Fresa",
+            price: 6,
+            svg: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="16" y="34" width="32" height="10" rx="2" fill="#d97706"/><rect x="16" y="24" width="32" height="12" fill="#fef3c7"/><path d="M16 24H48V28C44 30 40 28 36 30C32 32 28 28 24 30C20 32 16 28 16 28V24Z" fill="#e11d48"/></svg>`
+          }
+        ]
+      }
+    };
+
+    let currentNiche = "ropa";
+    let cart = [];
+
+    const demoProductsEl = document.getElementById("demo-products");
+    const demoStoreTitleEl = document.getElementById("demo-store-title");
+    const cartItemsEl = document.getElementById("cart-items");
+    const cartTotalUsdEl = document.getElementById("cart-total-usd");
+    const cartTotalBsEl = document.getElementById("cart-total-bs");
+    const demoWaSendEl = document.getElementById("demo-wa-send");
+
+    function renderCatalog() {
+      const data = DEMO_DATA[currentNiche];
+      demoStoreTitleEl.textContent = data.store;
+      demoProductsEl.innerHTML = data.items.map(item => `
+        <div class="product-card">
+          <div class="product-svg">${item.svg}</div>
+          <div class="product-title">${item.name}</div>
+          <div>
+            <div class="product-price">${formatUsd(item.price)}</div>
+            <div class="product-price-bs">${formatBs(item.price)}</div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm btn-block" data-add-id="${item.id}">
+            + Agregar
+          </button>
+        </div>
+      `).join("");
+
+      demoProductsEl.querySelectorAll("[data-add-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = data.items.find(i => i.id === btn.dataset.addId);
+          addToCart(item);
+        });
+      });
+    }
+
+    function addToCart(item) {
+      const existing = cart.find(i => i.id === item.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function updateQty(id, delta) {
+      const existing = cart.find(i => i.id === id);
+      if (!existing) return;
+      existing.qty += delta;
+      if (existing.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `<div class="cart-empty">Agrega productos desde el catálogo para probar el flujo.</div>`;
+        cartTotalUsdEl.textContent = formatUsd(0);
+        cartTotalBsEl.textContent = formatBs(0);
+        demoWaSendEl.href = waLink(`Hola ${CONFIG.responsable}, probé la demo de ${DEMO_DATA[currentNiche].store} y quiero un catálogo similar para mi negocio.`);
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong>
+            <div style="font-size:0.78rem;color:var(--text-light);">${formatUsd(item.price)} c/u</div>
+          </div>
+          <div class="cart-qty">
+            <button type="button" class="qty-btn" data-qty-id="${item.id}" data-delta="-1">−</button>
+            <span>${item.qty}</span>
+            <button type="button" class="qty-btn" data-qty-id="${item.id}" data-delta="1">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      cartItemsEl.querySelectorAll("[data-qty-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          updateQty(btn.dataset.qtyId, Number(btn.dataset.delta));
+        });
+      });
+
+      const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      cartTotalUsdEl.textContent = formatUsd(total);
+      cartTotalBsEl.textContent = formatBs(total);
+
+      const summary = cart.map(i => `• ${i.qty}× ${i.name} (${formatUsd(i.price * i.qty)})`).join("\n");
+      const msg = `Hola, vengo de la demo de *${DEMO_DATA[currentNiche].store}* (${CONFIG.marca}):\n\n${summary}\n\nTotal: ${formatUsd(total)} (${formatBs(total)} ref. BCV)\n\nQuiero un catálogo así para mi negocio.`;
+      demoWaSendEl.href = waLink(msg);
+    }
+
+    document.querySelectorAll(".demo-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".demo-tab").forEach(t => {
+          t.classList.remove("active");
+          t.setAttribute("aria-selected", "false");
+        });
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        currentNiche = tab.dataset.niche;
+        cart = [];
+        renderCatalog();
+        renderCart();
+      });
+    });
+
+    document.getElementById("clear-cart-btn").addEventListener("click", () => {
+      cart = [];
+      renderCart();
+    });
+
+    // =========================================================
+    // BOTONES DE PLAN -> COTIZADOR
+    // =========================================================
+    document.querySelectorAll(".select-plan-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const select = document.getElementById("q-plan");
+        select.value = btn.dataset.plan;
+        document.getElementById("cotizador").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("q-business").focus();
+      });
+    });
+
+    // =========================================================
+    // COTIZADOR -> WHATSAPP
+    // =========================================================
+    document.getElementById("quote-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const plan = document.getElementById("q-plan").value;
+      const business = document.getElementById("q-business").value.trim();
+      const niche = document.getElementById("q-niche").value.trim();
+      const qty = document.getElementById("q-qty").value.trim();
+
+      const msg = [
+        `Hola ${CONFIG.responsable}, quiero cotizar con *${CONFIG.marca}*:`,
+        `• *Plan:* ${plan}`,
+        `• *Negocio:* ${business}`,
+        `• *Rubro:* ${niche}`,
+        `• *Cantidad aprox. de productos:* ${qty}`,
+        `• *Condición:* ${CONFIG.condicionPago}`
+      ].join("\n");
+
+      window.open(waLink(msg), "_blank", "noopener");
+    });
+
+    // =========================================================
+    // FAQ ACORDEÓN
+    // =========================================================
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach(el => el.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      });
+    });
+
+    // Iniciar todo
+    initConfigData();
+    renderCatalog();
+    renderCart();
+  </script>
+</body>
+</html>
